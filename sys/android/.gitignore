@@ -1,0 +1,8 @@
+bin
+libs/*
+assets/nethackdir
+gen
+.gradle
+build
+local.properties
+keystore.properties echo .keystore/

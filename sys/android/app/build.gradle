@@ -1,0 +1,70 @@
+plugins {
+  // Version for this plugin is provided via settings.gradle pluginManagement { plugins { ... } }.
+  id 'com.android.application'
+  // If you use Kotlin, uncomment and ensure the matching Kotlin plugin is declared in settings.gradle:
+  // id 'org.jetbrains.kotlin.android'
+}
+
+android {
+  // Replace the namespace below with the package declared in your AndroidManifest.xml
+  namespace "com.tbd.NetHack"
+
+  // load keystore props
+  def keystorePropertiesFile = rootProject.file("keystore.properties")
+  def keystoreProperties = new Properties()
+  if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+  }
+
+  signingConfigs {
+    release {
+      if (keystorePropertiesFile.exists()) {
+        storeFile file(keystoreProperties['storeFile'])
+        storePassword keystoreProperties['storePassword']
+        keyAlias keystoreProperties['keyAlias']
+        keyPassword keystoreProperties['keyPassword']
+        v1SigningEnabled true
+        v2SigningEnabled true
+      }
+    }
+  }
+
+  compileSdk 34
+
+  defaultConfig {
+    minSdk 21
+    targetSdk 34
+    versionName '3.6.7-1'
+    versionCode 3671
+  }
+
+  buildTypes {
+    release {
+      signingConfig signingConfigs.release
+      minifyEnabled false
+    }
+  }
+
+  // Build with Java 17 toolchain (AGP 9 requires newer Java)
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+
+  lint {
+    disable 'MissingClass'
+  }
+
+  sourceSets {
+    main {
+      manifest.srcFile 'AndroidManifest.xml'
+      res.srcDirs = ['res']
+      assets.srcDirs = ['assets']
+      jniLibs.srcDirs = ['libs']
+    }
+  }
+}
+
+dependencies {
+  implementation 'com.tbd.forkfront:lib:1.1'
+}

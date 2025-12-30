@@ -1,0 +1,30 @@
+pluginManagement {
+  repositories {
+    // plugin resolution will look here (order is important)
+    gradlePluginPortal()
+    google()
+    mavenCentral()
+  }
+
+  // Declared plugin versions used by the modules' plugins {} blocks.
+  // We declare the Android Gradle Plugin version here so app/build.gradle can use 'id "com.android.application"' without a version.
+  plugins {
+    id "com.android.application" version "9.0.0-rc01"
+    // If you use Kotlin plugin in modules, uncomment and set an appropriate Kotlin version:
+    // id "org.jetbrains.kotlin.android" version "1.9.0"
+  }
+}
+
+// Ensure project dependency resolution uses Google's and Maven Central repositories.
+dependencyResolutionManagement {
+  repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories { mavenLocal()
+    maven { url = uri("https://jitpack.io") }
+    google()
+    mavenCentral() } }
+    includeBuild('../forkfront')
+
+rootProject.name = "NetHack-Android"
+
+// Include modules in the build
+include ':app'
